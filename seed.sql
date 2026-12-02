@@ -21,9 +21,9 @@
 BEGIN;
 
 -- ---------------------------------------------------------------------
--- user
+-- users
 -- ---------------------------------------------------------------------
-INSERT INTO "user" (ssn, first_name, last_name, email, phone_number, password, is_subscribed,
+INSERT INTO "users" (ssn, first_name, last_name, email, phone_number, password, is_subscribed,
                     street_name, street_number, city, postal_code, country) VALUES
   (100000001, 'Anna',  'Lindqvist', 'anna.lindqvist@example.com', '+46701234561', 'demo_pw_anna',  'Y', 'Drottninggatan',      '12',  'Stockholm',  11151, 'Sweden'),
   (100000002, 'Erik',  'Johansson', 'erik.johansson@example.com', '+46702345672', 'demo_pw_erik',  'N', 'Kungsgatan',          '45',  'Göteborg',   41119, 'Sweden'),
@@ -50,7 +50,10 @@ INSERT INTO department (dept_id, title, long_description, short_description, pag
   (10, 'Coffee & Tea',      'Beans, brewers and accessories for the perfect cup.',                                         'Coffee and tea gear.',                 'https://shop.example.com/departments/coffee-tea',           2),
   (11, 'Cookware',          'Pans, pots and skillets built to last a lifetime.',                                           'Pots and pans.',                       'https://shop.example.com/departments/cookware',             2),
   (12, 'Running',           'Shoes and accessories for road and trail running.',                                           'Run further.',                         'https://shop.example.com/departments/running',              3),
-  (13, 'Camping',           'Tents and gear for nights under the open sky.',                                               'Sleep outdoors.',                      'https://shop.example.com/departments/camping',              3);
+  (13, 'Camping',           'Tents and gear for nights under the open sky.',                                               'Sleep outdoors.',                      'https://shop.example.com/departments/camping',              3),
+  (14, 'Phones',            'Smartphones and phone accessories from leading brands.',                                      'Smartphones and accessories.',         'https://shop.example.com/departments/phones',               1),
+  (15, 'Kitchen Appliances','Kettles, blenders and other small appliances for the kitchen.',                               'Small kitchen appliances.',            'https://shop.example.com/departments/kitchen-appliances',   2),
+  (16, 'Cycling',           'Lights, locks and accessories for city and road cycling.',                                    'Ride safe.',                           'https://shop.example.com/departments/cycling',              3);
 
 -- ---------------------------------------------------------------------
 -- product (prices in SEK excl. VAT)
@@ -70,12 +73,20 @@ INSERT INTO product (product_id, title, discount, short_description, long_descri
   (11, 'Pour-Over Coffee Kit',        10,   'Glass dripper, kettle and filters.',                       'Everything you need for pour-over coffee: a glass dripper, a gooseneck kettle, a carafe and 100 paper filters.',                    'https://shop.example.com/products/pour-over-coffee-kit',      479.20,   45,  25),
   (12, 'Cast Iron Skillet 28cm',      NULL, 'Pre-seasoned 28 cm cast iron skillet.',                    'A heavy pre-seasoned cast iron skillet that works on induction, gas, in the oven and over a campfire.',                               'https://shop.example.com/products/cast-iron-skillet-28cm',    639.20,   70,  25),
   (13, 'Trail Running Shoes',         30,   'Grippy, cushioned trail shoes.',                           'Lightweight trail running shoes with an aggressive 5 mm lug outsole, a rock plate and a breathable water-resistant upper.',            'https://shop.example.com/products/trail-running-shoes',       1199.20,  35,  25),
-  (14, 'Ultralight 2-Person Tent',    NULL, 'Freestanding 2-person tent, 1.4 kg.',                      'A freestanding three-season tent for two, weighing 1.4 kg, with two doors, two vestibules and a fully taped rainfly.',               'https://shop.example.com/products/ultralight-2p-tent',        3599.20,  0,   25);
+  (14, 'Ultralight 2-Person Tent',    NULL, 'Freestanding 2-person tent, 1.4 kg.',                      'A freestanding three-season tent for two, weighing 1.4 kg, with two doors, two vestibules and a fully taped rainfly.',               'https://shop.example.com/products/ultralight-2p-tent',        3599.20,  0,   25),
+  (15, 'Nordic Phone 6',              NULL, '6.1" smartphone with 256 GB storage.',                     'A compact 6.1-inch smartphone with an OLED display, 256 GB storage, a dual camera and two-day battery life.',                         'https://shop.example.com/products/nordic-phone-6',            5599.20,  90,  25),
+  (16, 'Electric Kettle 1.7L',        NULL, 'Stainless steel kettle with temperature control.',         'A 1.7-litre stainless steel kettle with five temperature presets, keep-warm function and auto shut-off.',                             'https://shop.example.com/products/electric-kettle-17l',       559.20,   110, 25),
+  (17, 'Bike Light Set',              NULL, 'Rechargeable front and rear LED lights.',                  'A USB-C rechargeable bike light set with an 800-lumen front light and a bright rear light, both water resistant.',                   'https://shop.example.com/products/bike-light-set',            399.20,   150, 25);
+
+-- Featured on the homepage. The schema has no column for this, so one is
+-- added here; also add it to your DBML:  is_featured boolean [not null, default: false]
+ALTER TABLE product ADD COLUMN IF NOT EXISTS is_featured boolean NOT NULL DEFAULT false;
+UPDATE product SET is_featured = true WHERE product_id IN (1, 6, 10, 13);
 
 -- ---------------------------------------------------------------------
--- order
+-- orders
 -- ---------------------------------------------------------------------
-INSERT INTO "order" (payment_reference, order_date_time, date_of_last_change, status, tracking_number, "user") VALUES
+INSERT INTO "orders" (payment_reference, order_date_time, date_of_last_change, status, tracking_number, "users") VALUES
   ('PAY-2026-0001', '2026-09-03 10:15:00', '2026-09-06 14:02:00', 'DE', 700000000001, 100000001),
   ('PAY-2026-0002', '2026-09-10 19:42:00', '2026-09-13 11:30:00', 'DE', 700000000002, 100000002),
   ('PAY-2026-0003', '2026-10-01 08:05:00', '2026-10-03 16:45:00', 'DE', 700000000003, 100000003),
@@ -110,7 +121,7 @@ INSERT INTO order_has_products (quantity, price_of_product, payment_reference, p
   (2,   399, 'PAY-2026-0010', 3);
 
 -- ---------------------------------------------------------------------
--- leaf_dept_contains_product (only leaf departments 6-13)
+-- leaf_dept_contains_product (only leaf departments 6-16)
 -- ---------------------------------------------------------------------
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES
   (6,  1),
@@ -128,7 +139,10 @@ INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES
   (11, 12),
   (13, 12),  -- skillet also listed under Camping
   (12, 13),
-  (13, 14);
+  (13, 14),
+  (14, 15),
+  (15, 16),
+  (16, 17);
 
 -- ---------------------------------------------------------------------
 -- keywords
@@ -147,7 +161,10 @@ INSERT INTO keywords (keyword, product_id) VALUES
   ('coffee', 11), ('pour-over', 11), ('kettle', 11),
   ('skillet', 12), ('cast iron', 12), ('camping', 12),
   ('running', 13), ('shoes', 13), ('trail', 13),
-  ('tent', 14), ('camping', 14), ('ultralight', 14);
+  ('tent', 14), ('camping', 14), ('ultralight', 14),
+  ('phone', 15), ('smartphone', 15),
+  ('kettle', 16), ('tea', 16),
+  ('bike', 17), ('light', 17), ('cycling', 17);
 
 -- ---------------------------------------------------------------------
 -- user_review (only for products the reviewer has received)
