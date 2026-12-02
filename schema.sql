@@ -1,4 +1,4 @@
-CREATE TABLE user (
+CREATE TABLE users (
     ssn INT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
@@ -26,11 +26,35 @@ CREATE TABLE user_review (
     reviwer int NOT NULL,
     product_id int NOT NULL,
 
-    constraint fk_reviewer FOREIGN KEY (reviwer) REFERENCES user(ssn),
+    constraint fk_reviewer FOREIGN KEY (reviwer) REFERENCES users(ssn),
     constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
 );
 
-CREATE TABLE order (
+CREATE TABLE orders (
     payment_reference varchar(64) PRIMARY KEY,
-    order_date_time TIMESTAMP NOT NULL
+    order_date_time TIMESTAMP NOT NULL,
+    date_of_last_change TIMESTAMP NOT NULL,
+    order_status custom(2) NOT NULL,
+    tracking_number bigint UNIQUE,
+    user int NOT NULL,
+    constraint fk_user FOREIGN KEY (user_ssn) REFERENCES users(ssn)
+);
+
+CREATE TABLE department (
+    dept_id INT PRIMARY KEY,
+    title varchar(100) NOT NULL,
+    long_description varchar(1000) NOT NULL,
+    short_description varchar(500) NOT NULL,
+    page_link varchar(500) NOT NULL,
+    parent_of int REFERENCES department(dept_id)
+);
+
+CREATE TABLE order_has_products (
+    quantity INT NOT NULL,
+    price_of_product float NOT NULL,
+    payment_reference varchar(64) NOT NULL,
+    product_id int NOT NULL,
+    constraint fk_order FOREIGN KEY (payment_reference) REFERENCES orders(payment_reference),
+    constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
+    ADD CONSTRAINT pk_order_product PRIMARY KEY (payment_reference, product_id)
 );
