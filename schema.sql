@@ -17,7 +17,7 @@ CREATE TABLE product (
     link_to_product_page varchar(500) NOT NULL,
     price_without_tax float NOT NULL,
     stock_quantity INT NOT NULL,
-    VAT float NOT NULL,
+    VAT float NOT NULL
 );
 
 CREATE TABLE user_review (
@@ -57,4 +57,19 @@ CREATE TABLE order_has_products (
     constraint fk_order FOREIGN KEY (payment_reference) REFERENCES orders(payment_reference),
     constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
     ADD CONSTRAINT pk_order_product PRIMARY KEY (payment_reference, product_id)
+);
+
+CREATE TABLE leaf_dept_contains_product (
+    dept_id INT NOT NULL,
+    product_id INT NOT NULL,
+    constraint fk_dept FOREIGN KEY (dept_id) REFERENCES department(dept_id),
+    constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
+    ADD CONSTRAINT pk_dept_product PRIMARY KEY (dept_id, product_id)
+);
+
+CREATE TABLE keywords (
+    keyword varchar(50) NOT NULL,
+    product_id INT NOT NULL,
+    constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
+    ADD CONSTRAINT pk_keyword_product PRIMARY KEY (keyword, product_id)
 );
