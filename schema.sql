@@ -27,16 +27,16 @@ CREATE TABLE user_review (
     product_id int NOT NULL,
 
     constraint fk_reviewer FOREIGN KEY (reviwer) REFERENCES users(ssn),
-    constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
+    constraint review_product_id FOREIGN KEY (product_id) REFERENCES product(product_id)
 );
 
 CREATE TABLE orders (
     payment_reference varchar(64) PRIMARY KEY,
     order_date_time TIMESTAMP NOT NULL,
     date_of_last_change TIMESTAMP NOT NULL,
-    order_status custom(2) NOT NULL,
+    order_status int NOT NULL,
     tracking_number bigint UNIQUE,
-    user int NOT NULL,
+    user_ssn int NOT NULL,
     constraint fk_user FOREIGN KEY (user_ssn) REFERENCES users(ssn)
 );
 
@@ -55,21 +55,21 @@ CREATE TABLE order_has_products (
     payment_reference varchar(64) NOT NULL,
     product_id int NOT NULL,
     constraint fk_order FOREIGN KEY (payment_reference) REFERENCES orders(payment_reference),
-    constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
-    ADD CONSTRAINT pk_order_product PRIMARY KEY (payment_reference, product_id)
+    constraint order_product_id FOREIGN KEY (product_id) REFERENCES product(product_id),
+    CONSTRAINT pk_order_product PRIMARY KEY (payment_reference, product_id)
 );
 
 CREATE TABLE leaf_dept_contains_product (
     dept_id INT NOT NULL,
     product_id INT NOT NULL,
     constraint fk_dept FOREIGN KEY (dept_id) REFERENCES department(dept_id),
-    constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
-    ADD CONSTRAINT pk_dept_product PRIMARY KEY (dept_id, product_id)
+    constraint dept_product_id FOREIGN KEY (product_id) REFERENCES product(product_id),
+    CONSTRAINT pk_dept_product PRIMARY KEY (dept_id, product_id)
 );
 
 CREATE TABLE keywords (
     keyword varchar(50) NOT NULL,
     product_id INT NOT NULL,
-    constraint fk_product FOREIGN KEY (product_id) REFERENCES product(product_id),
-    ADD CONSTRAINT pk_keyword_product PRIMARY KEY (keyword, product_id)
+    constraint keyword_product_id FOREIGN KEY (product_id) REFERENCES product(product_id),
+    CONSTRAINT pk_keyword_product PRIMARY KEY (keyword, product_id)
 );
