@@ -31,6 +31,7 @@ INSERT INTO department (dept_id, title, long_description, short_description, pag
 INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (5, 'Phones', 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 'Excepteur sint occaecat.', '/electronics/phones', 2);
 INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (6, 'Headphones', 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.', 'Sed ut perspiciatis.', '/electronics/headphones', 2);
 
+
 INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (7, 'Cookware', 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.', 'Nemo enim ipsam.', '/home-kitchen/cookware', 3);
 INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (8, 'Furniture', 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.', 'Neque porro quisquam.', '/home-kitchen/furniture', 3);
 INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (9, 'Lighting', 'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.', 'Quis autem vel eum.', '/home-kitchen/lighting', 3);
