@@ -2,17 +2,17 @@
 
 -- Departments: 2 top-level, 3 children each
 -- Parents needs to be inserted before children so the self-referencing FK is satisfied.
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (1, 'Home', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Welcome to our home department!', '/electronics', NULL);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (2, 'Electronics', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Lorem ipsum dolor sit amet.', '/electronics', NULL);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (3, 'Home and Kitchen', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', 'Ut enim ad minim veniam.', '/home-kitchen', NULL);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (1, 'Home', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Welcome to our home department!', '/electronics', NULL);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (2, 'Electronics', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Lorem ipsum dolor sit amet.', '/electronics', 1);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (3, 'Home and Kitchen', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', 'Ut enim ad minim veniam.', '/home-kitchen', 1);
 
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (4, 'Laptops', 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.', 'Duis aute irure dolor.', '/electronics/laptops', 1);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (5, 'Phones', 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 'Excepteur sint occaecat.', '/electronics/phones', 1);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (6, 'Headphones', 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.', 'Sed ut perspiciatis.', '/electronics/headphones', 1);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (4, 'Laptops', 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.', 'Duis aute irure dolor.', '/electronics/laptops', 2);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (5, 'Phones', 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 'Excepteur sint occaecat.', '/electronics/phones', 2);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (6, 'Headphones', 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.', 'Sed ut perspiciatis.', '/electronics/headphones', 2);
 
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (7, 'Cookware', 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.', 'Nemo enim ipsam.', '/home-kitchen/cookware', 2);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (8, 'Furniture', 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.', 'Neque porro quisquam.', '/home-kitchen/furniture', 2);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (9, 'Lighting', 'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.', 'Quis autem vel eum.', '/home-kitchen/lighting', 2);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (7, 'Cookware', 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.', 'Nemo enim ipsam.', '/home-kitchen/cookware', 3);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (8, 'Furniture', 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.', 'Neque porro quisquam.', '/home-kitchen/furniture', 3);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (9, 'Lighting', 'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.', 'Quis autem vel eum.', '/home-kitchen/lighting', 3);
 
 --  Products
 -- The schema has 9 product columns (no "featured" column), so the trailing TRUE/FALSE is removed.
