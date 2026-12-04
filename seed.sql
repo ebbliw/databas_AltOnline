@@ -52,15 +52,17 @@ INSERT INTO keywords VALUES ('furniture',  9);
 INSERT INTO keywords VALUES ('lamp',      10);
 
 -- ---------- Users ----------
-INSERT INTO users VALUES (199001011234, 'Anna', 'Svensson',  'anna.svensson@example.com',  '+46701234567', 'hashed_pw_1', TRUE);
-INSERT INTO users VALUES (198505059876, 'Erik', 'Johansson', 'erik.johansson@example.com', '+46709876543', 'hashed_pw_2', FALSE);
+-- ssn is INT in the schema (max 2147483647), so short made-up numbers are used
+INSERT INTO users VALUES (1001, 'Anna', 'Svensson',  'anna.svensson@example.com',  '+46701234567', 'hashed_pw_1', TRUE);
+INSERT INTO users VALUES (1002, 'Erik', 'Johansson', 'erik.johansson@example.com', '+46709876543', 'hashed_pw_2', FALSE);
 
 -- ---------- Reviews: both users review the same product (1) ----------
-INSERT INTO user_review VALUES (5, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Great product!',  199001011234, 1);
-INSERT INTO user_review VALUES (3, 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem. Decent.', 198505059876, 1);
+INSERT INTO user_review VALUES (5, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Great product!',  1001, 1);
+INSERT INTO user_review VALUES (3, 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem. Decent.', 1002, 1);
 
 -- ---------- One order for Anna ----------
-INSERT INTO orders VALUES ('PAY-2026-0001', TIMESTAMP '2026-12-04 13:30:00', TIMESTAMP '2026-12-04 13:30:00', 'PAID', 1234567890123, 199001011234);
+-- order_status is an int: 1 = placed, 2 = paid, 3 = shipped, 4 = delivered
+INSERT INTO orders VALUES ('PAY-2026-0001', TIMESTAMP '2026-12-04 13:30:00', TIMESTAMP '2026-12-04 13:30:00', 2, 1234567890123, 1001);
 
 INSERT INTO order_has_products VALUES (1, 7199.10, 'PAY-2026-0001', 1);  -- UltraBook 14 with 10 % discount
 INSERT INTO order_has_products VALUES (2,  549.00, 'PAY-2026-0001', 7);  -- 2 x Cast Iron Pan
