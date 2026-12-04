@@ -38,7 +38,7 @@ CREATE TABLE orders (
     tracking_number bigint UNIQUE,
     user int NOT NULL,
     constraint fk_user FOREIGN KEY (user_ssn) REFERENCES users(ssn)
-);
+);a
 
 CREATE TABLE department (
     dept_id INT PRIMARY KEY,
