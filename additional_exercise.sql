@@ -11,7 +11,7 @@ SELECT product_id, title, stock_quantity FROM product WHERE product_id IN (3, 5,
 START TRANSACTION;
 
 INSERT INTO orders (payment_reference, order_date_time, date_of_last_change, order_status, tracking_number, user_ssn)
-VALUES ('PAY-2026-0002', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 2, NULL, 1001);
+VALUES ('PAY-2026-0002', TIMESTAMP '2026-12-05 10:12:00', TIMESTAMP '2026-12-05 10:12:00', 2, NULL, 1001);
 
 INSERT INTO order_has_products (quantity, price_of_product, payment_reference, product_id) VALUES (1, 6174.05, 'PAY-2026-0002', 3);   -- Iphone X, 5 % off
 INSERT INTO order_has_products (quantity, price_of_product, payment_reference, product_id) VALUES (2, 2039.15, 'PAY-2026-0002', 5);   -- Headphones, 15 % off
@@ -30,7 +30,7 @@ SELECT product_id, title, stock_quantity FROM product WHERE product_id IN (6, 7,
 START TRANSACTION;
 
 INSERT INTO orders (payment_reference, order_date_time, date_of_last_change, order_status, tracking_number, user_ssn)
-VALUES ('PAY-2026-0003', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 2, NULL, 1002);
+VALUES ('PAY-2026-0003', TIMESTAMP '2026-12-05 10:12:00', TIMESTAMP '2026-12-05 10:12:00', 2, NULL, 1002);
 
 INSERT INTO order_has_products (quantity, price_of_product, payment_reference, product_id) VALUES (1,  999.00, 'PAY-2026-0003', 6);
 INSERT INTO order_has_products (quantity, price_of_product, payment_reference, product_id) VALUES (1,  549.00, 'PAY-2026-0003', 7);
