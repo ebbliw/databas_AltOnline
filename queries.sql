@@ -6,10 +6,11 @@
 --  average rating
 --• List of all products on sale sorted by the discount percentage (starting with the biggest discount)'
 
--- welcome text for the homepage (homepage is the department with id 1)
-select long_description from department where dept_id = 1;
+-- welcome text for the homepage 
+SELECT long_description FROM department WHERE title = 'Home';
+
 -- change parent of to child_of later TODO
-select title, short_description, page_link from department where parent_of = 1;
+select title, short_description, page_link from department where child_of = 1;
 -- list all featured products
 SELECT title, short_description, price_without_tax, discount
 FROM product p
@@ -36,3 +37,7 @@ GROUP BY p.product_id, p.title, p.short_description, p.price_without_tax; -- cou
 
 --• List of all products on sale sorted by the discount percentage (starting with the biggest discount)'
 SELECT title, short_description, price_without_tax, discount FROM product where discount > 0 ORDER BY discount DESC;
+
+--adding indexes
+CREATE INDEX PROD_DISCOUNT_INDEX ON product (discount desc)
+CREATE INDEX DEPT_TITLE_INDEX ON department (title)

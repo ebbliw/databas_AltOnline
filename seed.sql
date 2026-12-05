@@ -13,28 +13,28 @@ DELETE FROM orders;
 DELETE FROM users;
 DELETE FROM product;
 -- Break the self-reference first so no row still points at a parent being deleted.
-UPDATE department SET parent_of = NULL;
+UPDATE department SET child_of = NULL;
 DELETE FROM department;
 
 -- ---------- Departments ----------
 -- Home (1) is the single top-level department.
 --   Electronics (2)       -> Laptops (4), Phones (5), Headphones (6)
 --   Home and Kitchen (3)  -> Cookware (7), Furniture (8), Lighting (9)
--- parent_of holds the id of the department's PARENT (to be renamed child_of later).
+-- child_of holds the id of the department's PARENT (to be renamed child_of later).
 -- Parents are inserted before children so the self-referencing FK is satisfied.
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (1, 'Home', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Welcome to our home department!', '/', NULL);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (1, 'Home', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Welcome to our home department!', '/', NULL);
 
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (2, 'Electronics', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Lorem ipsum dolor sit amet.', '/electronics', 1);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (3, 'Home and Kitchen', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', 'Ut enim ad minim veniam.', '/home-kitchen', 1);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (2, 'Electronics', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Lorem ipsum dolor sit amet.', '/electronics', 1);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (3, 'Home and Kitchen', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', 'Ut enim ad minim veniam.', '/home-kitchen', 1);
 
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (4, 'Laptops', 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.', 'Duis aute irure dolor.', '/electronics/laptops', 2);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (5, 'Phones', 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 'Excepteur sint occaecat.', '/electronics/phones', 2);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (6, 'Headphones', 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.', 'Sed ut perspiciatis.', '/electronics/headphones', 2);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (4, 'Laptops', 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.', 'Duis aute irure dolor.', '/electronics/laptops', 2);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (5, 'Phones', 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 'Excepteur sint occaecat.', '/electronics/phones', 2);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (6, 'Headphones', 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.', 'Sed ut perspiciatis.', '/electronics/headphones', 2);
 
 
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (7, 'Cookware', 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.', 'Nemo enim ipsam.', '/home-kitchen/cookware', 3);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (8, 'Furniture', 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.', 'Neque porro quisquam.', '/home-kitchen/furniture', 3);
-INSERT INTO department (dept_id, title, long_description, short_description, page_link, parent_of) VALUES (9, 'Lighting', 'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.', 'Quis autem vel eum.', '/home-kitchen/lighting', 3);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (7, 'Cookware', 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.', 'Nemo enim ipsam.', '/home-kitchen/cookware', 3);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (8, 'Furniture', 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.', 'Neque porro quisquam.', '/home-kitchen/furniture', 3);
+INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (9, 'Lighting', 'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.', 'Quis autem vel eum.', '/home-kitchen/lighting', 3);
 
 -- ---------- Products ----------
 INSERT INTO product (product_id, title, discount, short_description, long_description, link_to_product_page, price_without_tax, stock_quantity, VAT) VALUES (1,  'UltraBook 14',                10, 'Lorem ipsum dolor sit amet.',  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.', '/products/ultrabook-14',      7999.00, 25, 0.25);
