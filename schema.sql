@@ -16,8 +16,10 @@ CREATE TABLE product (
     long_description varchar(2000) NOT NULL,
     link_to_product_page varchar(500) NOT NULL,
     price_without_tax float NOT NULL,
-    stock_quantity INT NOT NULL (check (stock_quantity >= 0)),
-    VAT float NOT NULL
+    VAT float NOT NULL,
+    stock_quantity INT NOT NULL 
+    CONSTRAINT chk_stock_quantity CHECK (stock_quantity >= 0)
+    
 );
 
 CREATE TABLE user_review (
