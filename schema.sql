@@ -16,7 +16,7 @@ CREATE TABLE product (
     long_description varchar(2000) NOT NULL,
     link_to_product_page varchar(500) NOT NULL,
     price_without_tax float NOT NULL,
-    stock_quantity INT NOT NULL,
+    stock_quantity INT NOT NULL (check (stock_quantity >= 0)),
     VAT float NOT NULL
 );
 
@@ -46,7 +46,7 @@ CREATE TABLE department (
     long_description varchar(1000) NOT NULL,
     short_description varchar(500) NOT NULL,
     page_link varchar(500) NOT NULL,
-    parent_of int REFERENCES department(dept_id)
+    child_of int REFERENCES department(dept_id)
 );
 
 CREATE TABLE order_has_products (
