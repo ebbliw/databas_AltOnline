@@ -27,7 +27,7 @@ xquery_processor.clear_properties()
 print("\nTASK 3")
 #3) Find the product(s) with the biggest discount (so we can promote it accordingly).
 xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("for $e in //entry order by xs:integer($e/discount) descending return $e[1]")
+xquery_processor.set_query_content("(for $e in //entry order by xs:integer($e/discount) descending return $e)[position() <= 3]")
 print(xquery_processor.run_query_to_string())
 xquery_processor.clear_properties()
 
