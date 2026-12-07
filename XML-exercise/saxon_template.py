@@ -9,7 +9,7 @@ file = proc.parse_xml(xml_file_name="ProductsBySupplier.xml")
 them in descending order of discount.
 ”"""
 xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("for $e in //entry return //entry[$e/quantity > 5 and $e/discount > 0.1] ")
+xquery_processor.set_query_content("for $e in //entry where xs:integer($e/quantity) > 5 and xs:integer($e/discount) > 0.1 order by xs:double($e/discount) descending return $e")
 result = xquery_processor.run_query_to_string()
 print(result) # Print the result
 xquery_processor.clear_properties()
