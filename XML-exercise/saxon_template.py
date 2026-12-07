@@ -7,41 +7,37 @@ file = proc.parse_xml(xml_file_name="ProductsBySupplier.xml")
 
 """1) Find items with a quantity LARGER THAN 5 items and with a discount LARGER THAN 10%, show
 them in descending order of discount.
-
-
-
-5) What is the cheapest item per category.
-Hint: Use a nested for loop and store the minimum price in a variable. This can be solved with 4 lines.
-Hint: Hardcode the categories for now “for $cat in ("Desktop", "Laptop", "Tablet")”"""
-
+”"""
 xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content(" \
-your/query \
-") # Replace with your query
+xquery_processor.set_query_content("for $e in //entry return //entry[$e/quantity > 5 and $e/discount > 0.1] ")
 result = xquery_processor.run_query_to_string()
-print(result) # Print the result?
+print(result) # Print the result
 xquery_processor.clear_properties()
+
+
 
 #2) Make a ranked list of tablets ascending their price.
-xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("""... next query ...""")
-print(xquery_processor.run_query_to_string())
-xquery_processor.clear_properties()
+#xquery_processor.set_context(xdm_item = file)
+#xquery_processor.set_query_content("""... next query ...""")
+#print(xquery_processor.run_query_to_string())
+#xquery_processor.clear_properties()
 
 #3) Find the product(s) with the biggest discount (so we can promote it accordingly).
-xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("""... next query ...""")
-print(xquery_processor.run_query_to_string())
-xquery_processor.clear_properties()
+#xquery_processor.set_context(xdm_item = file)
+#xquery_processor.set_query_content("""... next query ...""")
+#print(xquery_processor.run_query_to_string())
+#xquery_processor.clear_properties()
 
 # 4) Check if the supplier provides “Winovo Thinkpod P16” and if so what is the price. For this questionuse an XPATH statement.
-xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("""... next query ...""")
-print(xquery_processor.run_query_to_string())
-xquery_processor.clear_properties()
+#xquery_processor.set_context(xdm_item = file)
+#xquery_processor.set_query_content("""... next query ...""")
+#print(xquery_processor.run_query_to_string())
+#xquery_processor.clear_properties()
 
-# run several queries, set context and clear at the end
-xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("""... next query ...""")
-print(xquery_processor.run_query_to_string())
-xquery_processor.clear_properties()
+"""5) What is the cheapest item per category.
+Hint: Use a nested for loop and store the minimum price in a variable. This can be solved with 4 lines.
+Hint: Hardcode the categories for now “for $cat in ("Desktop", "Laptop", "Tablet")”"""
+#xquery_processor.set_context(xdm_item = file)
+#xquery_processor.set_query_content("""... next query ...""")
+#print(xquery_processor.run_query_to_string())
+#xquery_processor.clear_properties()
