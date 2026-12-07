@@ -51,19 +51,19 @@ INSERT INTO product (product_id, title, discount, short_description, long_descri
 
 
 -- ---------- Products in leaf departments ----------
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (4, 1);   -- Laptops
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (4, 1);
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (4, 2);
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (5, 3);   -- Phones
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (5, 3);  
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (5, 4);
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (6, 5);   -- Headphones
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (6, 5);  
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (6, 6);
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (7, 7);   -- Cookware
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (7, 7);  
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (7, 8);
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (8, 9);   -- Furniture
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (9, 10);  -- Lighting
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 2);  -- Lighting
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 4);  -- Lighting
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 7);  -- Lighting
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (8, 9);  
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (9, 10); 
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 2); 
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 4); 
+INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 7);  
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (4, 11); 
 
 -- ---------- Keywords ----------

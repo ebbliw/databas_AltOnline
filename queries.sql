@@ -1,10 +1,3 @@
---Welcome text for the homepage
---• List of the top level departments with fields needed for the homepage
---• List of the featured products with fields needed for the homepage
---• Given a product, list all keyword-related products
---• Given a department, list of all its products (title, short description, current retail price) with their
---  average rating
---• List of all products on sale sorted by the discount percentage (starting with the biggest discount)'
 
 -- welcome text for the homepage 
 SELECT long_description FROM department WHERE title = 'Home';
