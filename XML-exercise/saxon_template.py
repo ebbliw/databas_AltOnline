@@ -11,7 +11,7 @@ them in descending order of discount.
 
 print("TASK 1")
 xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("for $e in //entry where xs:integer($e/quantity) > 5 and xs:integer($e/discount) > 0.1 order by xs:integer($e/discount) descending return $e")
+xquery_processor.set_query_content("for $e in //entry where number($e/quantity) > 5 and number($e/discount) > 0.1 order by number($e/discount) descending return $e")
 result = xquery_processor.run_query_to_string()
 print(result) # Print the result
 xquery_processor.clear_properties()
@@ -20,14 +20,14 @@ xquery_processor.clear_properties()
 print("\nTASK 2")
 #2) Make a ranked list of tablets ascending their price.
 xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("for $e in //entry where $e/category = 'Tablet' order by xs:integer($e/price) ascending return $e")
+xquery_processor.set_query_content("for $e in //entry where $e/category = 'Tablet' order by number($e/price) ascending return $e")
 print(xquery_processor.run_query_to_string())
 xquery_processor.clear_properties()
 
 print("\nTASK 3")
 #3) Find the product(s) with the biggest discount (so we can promote it accordingly). We chose the three largest discounts. 
 xquery_processor.set_context(xdm_item = file)
-xquery_processor.set_query_content("(for $e in //entry order by xs:integer($e/discount) descending return $e)[position() <= 3]")
+xquery_processor.set_query_content("(for $e in //entry order by number($e/discount) descending return $e)[position() <= 3]")
 print(xquery_processor.run_query_to_string())
 xquery_processor.clear_properties()
 
@@ -38,7 +38,7 @@ xquery_processor.set_query_content("/goods/entry[name = 'Winovo Thinkpod P16']/p
 print(xquery_processor.run_query_to_string())
 xquery_processor.clear_properties()
 
-print("\TASK 5")
+print("\nTASK 5")
 #5) What is the cheapest item per category.
 #Hint: Use a nested for loop and store the minimum price in a variable. This can be solved with 4 lines.
 #Hint: Hardcode the categories for now “for $cat in ("Desktop", "Laptop", "Tablet")”"""
