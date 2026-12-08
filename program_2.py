@@ -6,27 +6,9 @@ from sshtunnel import SSHTunnel
 group_name = "ht26_2_1dl305_group_10"
 group_password = "pasSWd_10"
 
-def program_1(mydb):
-	mycursor = mydb.cursor()
-	dept_id = input("Enter department id")
-
-	mycursor.execute(
-		"SELECT dept_id, title FROM department WHERE child_of = ?",
-		(int(dept_id))
-	)
-	if not mycursor.fetchall():
-		mycursor.execute(
-			"SELECT p.product_id, p.title, (p.price_without_tax * (100 - p.discount))/100 * (1 + VAT) AS retail_price FROM product p " \
-			"INNER JOIN leaf_dept_contains_product ldp ON p.product_id = ldp.product_id WHERE ldp.dept_id = ?",
-			(int(dept_id))
-		)
-	for x in mycursor:
-		print(x)
-	mycursor.close()
-
 def program_2(mydb):
 	mycursor = mydb.cursor()
-	product_id = input("Enter product id")
+	product_id = input("Enter product id ")
 
 	#get product id
 	#show current discount
@@ -55,7 +37,7 @@ def program_2(mydb):
 		"UPDATE product SET discount = ? WHERE product_id = ?",
 		(new_discount, int(product_id))
 	)
-
+	mydb.commit() 
 	mycursor.close()
 
 def db_connect():
@@ -65,7 +47,6 @@ def db_connect():
 		password=group_password
 	)
 	program_2(mydb)
-	program_1(mydb)
 
 	mydb.close()
 
