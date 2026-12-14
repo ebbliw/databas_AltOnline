@@ -5,7 +5,23 @@ CREATE TABLE users (
     email VARCHAR(100) UNIQUE NOT NULL,
     phone_number VARCHAR(16) UNIQUE,
     password varchar(50) NOT NULL,
-    is_subscribed BOOLEAN DEFAULT FALSE
+    is_subscribed BOOLEAN DEFAULT FALSE,
+    city VARCHAR(50) NOT NULL,
+    country VARCHAR(50) NOT NULL,
+    street_name VARCHAR(100) NOT NULL,
+    street_number VARCHAR(10) NOT NULL
+
+    constraint fk_postal_code REFERENCES postal_code(city, country)
+);
+
+
+
+CREATE TABLE postal_code (
+    postal_code VARCHAR(10),
+    city VARCHAR(50) NOT NULL,
+    country VARCHAR(50) NOT NULL,
+
+    constraint pk_postal_code PRIMARY KEY (city, country)
 );
 
 CREATE TABLE product (
@@ -17,7 +33,8 @@ CREATE TABLE product (
     link_to_product_page varchar(500) NOT NULL,
     price_without_tax float NOT NULL,
     VAT float NOT NULL,
-    stock_quantity INT NOT NULL    
+    stock_quantity INT NOT NULL , 
+    is_featured BOOLEAN DEFAULT FALSE
 );
 
 CREATE TABLE user_review (
