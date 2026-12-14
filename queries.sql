@@ -2,13 +2,12 @@
 -- welcome text for the homepage 
 SELECT long_description FROM department WHERE title = 'Home';
 
--- change parent of to child_of later TODO
+-- show all child departments
 select title, short_description, page_link from department where child_of = 1;
 -- list all featured products
 SELECT title, short_description, price_without_tax, discount
-FROM product p
-INNER JOIN leaf_dept_contains_product ldp
-ON p.product_id = ldp.product_id where ldp.dept_id = 1;
+FROM product
+WHERE is_featured = TRUE;
 --given a product list all keyword related products
 SELECT title, short_description, price_without_tax, discount
 FROM product
@@ -32,5 +31,5 @@ GROUP BY p.product_id, p.title, p.short_description, p.price_without_tax; -- cou
 SELECT title, short_description, price_without_tax, discount FROM product where discount > 0 ORDER BY discount DESC;
 
 --adding indexes
-CREATE INDEX PROD_DISCOUNT_INDEX ON product (discount desc)
-CREATE INDEX DEPT_TITLE_INDEX ON department (title)
+CREATE INDEX PROD_DISCOUNT_INDEX ON product (discount desc);
+CREATE INDEX DEPT_TITLE_INDEX ON department (title);

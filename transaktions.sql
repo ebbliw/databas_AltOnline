@@ -1,7 +1,7 @@
 @delimiter @@;
 CREATE PROCEDURE place_order(
     IN p_payment_reference VARCHAR(64),
-    IN p_user_ssn INT,
+    IN p_user_ssn CHAR(12),
     IN p1 INT, IN q1 INT,
     IN p2 INT, IN q2 INT,
     IN p3 INT, IN q3 INT)
@@ -53,10 +53,12 @@ END
 
 
 
+
+
 SELECT product_id, title, stock_quantity FROM product WHERE product_id IN (3, 5, 10);
-CALL place_order('PAY-2026-0010', 1002, 3, 1, 5, 2, 10, 3);
+CALL place_order('PAY-2026-0010', '198505152345', 3, 1, 5, 2, 10, 3);
 SELECT product_id, title, stock_quantity FROM product WHERE product_id IN (3, 5, 10);
 
 SELECT product_id, title, stock_quantity FROM product WHERE product_id IN (6, 7, 9);
-CALL place_order('PAY-2026-0011', 1002, 6, 1, 7, 1, 9, 10);
+CALL place_order('PAY-2026-0011', '198505152345', 6, 1, 7, 1, 9, 10);
 SELECT product_id, title, stock_quantity FROM product WHERE product_id IN (6, 7, 9);

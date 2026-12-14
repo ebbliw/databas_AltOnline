@@ -1,27 +1,19 @@
--- =========================================================
--- SEED DATA (Mimer SQL) - run after schema.sql
--- =========================================================
+-- Clear existing data
 
--- ---------- Clear existing data ----------
--- DELETE is used instead of TRUNCATE for portability across Mimer versions.
--- Tables that hold foreign keys are emptied first, then the tables they point to.
 DELETE FROM order_has_products;
 DELETE FROM leaf_dept_contains_product;
 DELETE FROM keywords;
 DELETE FROM user_review;
 DELETE FROM orders;
 DELETE FROM users;
+DELETE FROM postal_code;
 DELETE FROM product;
 -- Break the self-reference first so no row still points at a parent being deleted.
 UPDATE department SET child_of = NULL;
 DELETE FROM department;
 
 -- ---------- Departments ----------
--- Home (1) is the single top-level department.
---   Electronics (2)       -> Laptops (4), Phones (5), Headphones (6)
---   Home and Kitchen (3)  -> Cookware (7), Furniture (8), Lighting (9)
--- child_of holds the id of the department's PARENT (to be renamed child_of later).
--- Parents are inserted before children so the self-referencing FK is satisfied.
+
 INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (1, 'Home', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Welcome to our home department!', '/', NULL);
 
 INSERT INTO department (dept_id, title, long_description, short_description, page_link, child_of) VALUES (2, 'Electronics', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Lorem ipsum dolor sit amet.', '/electronics', 1);
@@ -49,6 +41,8 @@ INSERT INTO product (product_id, title, discount, short_description, long_descri
 INSERT INTO product (product_id, title, discount, short_description, long_description, link_to_product_page, price_without_tax, stock_quantity, VAT) VALUES (10, 'LED Lamp',                     0, 'Duis aute irure dolor.',       'Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit.',  '/products/led-lamp',           799.00, 30, 0.25);
 INSERT INTO product (product_id, title, discount, short_description, long_description, link_to_product_page, price_without_tax, stock_quantity, VAT) VALUES (11,  'Laptop case',                0, 'Lorem ipsum dolor sit amet.',  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.', '/products/laptop-case',      699.00, 25, 0.25);
 
+-- Featured products (shown on the homepage)
+UPDATE product SET is_featured = TRUE WHERE product_id IN (2, 4, 7);
 
 -- ---------- Products in leaf departments ----------
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (4, 1);
@@ -61,9 +55,6 @@ INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (7, 7);
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (7, 8);
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (8, 9);  
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (9, 10); 
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 2); 
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 4); 
-INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (1, 7);  
 INSERT INTO leaf_dept_contains_product (dept_id, product_id) VALUES (4, 11); 
 
 -- ---------- Keywords ----------
@@ -80,17 +71,22 @@ INSERT INTO keywords (keyword, product_id) VALUES ('furniture',  9);
 INSERT INTO keywords (keyword, product_id) VALUES ('lamp',      10);
 INSERT INTO keywords (keyword, product_id) VALUES ('laptop',      11);
 
+-- ---------- Postal codes ----------
+-- Inserted before users, since users references postal_code.
+INSERT INTO postal_code (postal_code, country, city) VALUES ('11435', 'Sweden', 'Stockholm');
+INSERT INTO postal_code (postal_code, country, city) VALUES ('41301', 'Sweden', 'Gothenburg');
+
 -- ---------- Users ----------
-INSERT INTO users (ssn, first_name, last_name, email, phone_number, password, is_subscribed) VALUES (1001, 'Anna', 'Svensson',  'anna.svensson@example.com',  '+46701234567', 'hashed_pw_1', TRUE);
-INSERT INTO users (ssn, first_name, last_name, email, phone_number, password, is_subscribed) VALUES (1002, 'Erik', 'Johansson', 'erik.johansson@example.com', '+46709876543', 'hashed_pw_2', FALSE);
+INSERT INTO users (ssn, first_name, last_name, email, phone_number, password, is_subscribed, street_name, street_number, postal_code, country) VALUES ('199001011234', 'Anna', 'Svensson',  'anna.svensson@example.com',  '+46701234567', 'hashed_pw_1', TRUE,  'Storgatan',   '12', '11435', 'Sweden');
+INSERT INTO users (ssn, first_name, last_name, email, phone_number, password, is_subscribed, street_name, street_number, postal_code, country) VALUES ('198505152345', 'Erik', 'Johansson', 'erik.johansson@example.com', '+46709876543', 'hashed_pw_2', FALSE, 'Kungsgatan', '5B', '41301', 'Sweden');
 
 -- ---------- Reviews ----------
-INSERT INTO user_review (rating, review_text, reviwer, product_id) VALUES (5, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Great product!',  1001, 1);
-INSERT INTO user_review (rating, review_text, reviwer, product_id) VALUES (3, 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem. Decent.', 1002, 1);
+INSERT INTO user_review (rating, review_text, reviwer, product_id) VALUES (5, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Great product!',  '199001011234', 1);
+INSERT INTO user_review (rating, review_text, reviwer, product_id) VALUES (3, 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem. Decent.', '198505152345', 1);
 
 -- ---------- Order ----------
 -- order_status is an int: 1 = placed, 2 = paid, 3 = shipped, 4 = delivered
-INSERT INTO orders (payment_reference, order_date_time, date_of_last_change, order_status, tracking_number, user_ssn) VALUES ('PAY-2026-0001', TIMESTAMP '2026-12-04 13:30:00', TIMESTAMP '2026-12-04 13:30:00', 2, 1234567890123, 1001);
+INSERT INTO orders (payment_reference, order_date_time, date_of_last_change, order_status, tracking_number, user_ssn) VALUES ('PAY-2026-0001', TIMESTAMP '2026-12-04 13:30:00', TIMESTAMP '2026-12-04 13:30:00', 2, 1234567890123, '199001011234');
 
 -- UltraBook 14 with 10 % discount
 INSERT INTO order_has_products (quantity, price_of_product, payment_reference, product_id) VALUES (1, 7199.10, 'PAY-2026-0001', 1);

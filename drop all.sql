@@ -6,3 +6,4 @@ DROP TABLE orders;
 DROP TABLE department;
 DROP TABLE product;
 DROP TABLE users;
+DROP TABLE postal_code;

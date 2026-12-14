@@ -1,27 +1,25 @@
+CREATE TABLE postal_code (
+    postal_code VARCHAR(10) NOT NULL,
+    country VARCHAR(50) NOT NULL,
+    city VARCHAR(50) NOT NULL,
+
+    constraint pk_postal_code PRIMARY KEY (postal_code, country)
+);
+
 CREATE TABLE users (
-    ssn INT PRIMARY KEY,
+    ssn CHAR(12) PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     phone_number VARCHAR(16) UNIQUE,
-    password varchar(50) NOT NULL,
+    password varchar(255) NOT NULL,
     is_subscribed BOOLEAN DEFAULT FALSE,
-    city VARCHAR(50) NOT NULL,
-    country VARCHAR(50) NOT NULL,
     street_name VARCHAR(100) NOT NULL,
-    street_number VARCHAR(10) NOT NULL
-
-    constraint fk_postal_code REFERENCES postal_code(city, country)
-);
-
-
-
-CREATE TABLE postal_code (
-    postal_code VARCHAR(10),
-    city VARCHAR(50) NOT NULL,
+    street_number VARCHAR(10) NOT NULL,
+    postal_code VARCHAR(10) NOT NULL,
     country VARCHAR(50) NOT NULL,
 
-    constraint pk_postal_code PRIMARY KEY (city, country)
+    constraint fk_postal_code FOREIGN KEY (postal_code, country) REFERENCES postal_code(postal_code, country)
 );
 
 CREATE TABLE product (
@@ -33,14 +31,14 @@ CREATE TABLE product (
     link_to_product_page varchar(500) NOT NULL,
     price_without_tax float NOT NULL,
     VAT float NOT NULL,
-    stock_quantity INT NOT NULL , 
+    stock_quantity INT NOT NULL ,
     is_featured BOOLEAN DEFAULT FALSE
 );
 
 CREATE TABLE user_review (
     rating int NOT NULL,
     review_text varchar(500) NOT NULL,
-    reviwer int NOT NULL,
+    reviwer CHAR(12) NOT NULL,
     product_id int NOT NULL,
 
     constraint fk_reviewer FOREIGN KEY (reviwer) REFERENCES users(ssn),
@@ -53,7 +51,7 @@ CREATE TABLE orders (
     date_of_last_change TIMESTAMP NOT NULL,
     order_status int NOT NULL,
     tracking_number bigint UNIQUE,
-    user_ssn int NOT NULL,
+    user_ssn CHAR(12) NOT NULL,
     constraint fk_user FOREIGN KEY (user_ssn) REFERENCES users(ssn)
 );
 

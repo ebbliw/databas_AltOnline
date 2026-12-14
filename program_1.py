@@ -14,13 +14,15 @@ def program_1(mydb):
 		"SELECT dept_id, title FROM department WHERE child_of = ?",
 		(int(dept_id))
 	)
-	if not mycursor.fetchall():
+	rows =  mycursor.fetchall()
+	if not rows:
 		mycursor.execute(
 			"SELECT p.product_id, p.title, (p.price_without_tax * (100 - p.discount))/100 * (1 + VAT) AS retail_price FROM product p " \
 			"INNER JOIN leaf_dept_contains_product ldp ON p.product_id = ldp.product_id WHERE ldp.dept_id = ?",
 			(int(dept_id))
 		)
-	for x in mycursor:
+		rows = mycursor.fetchall()
+	for x in rows:
 		print(x)
 	mycursor.close()
 
